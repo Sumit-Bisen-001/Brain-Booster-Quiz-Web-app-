@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Animated Sign In / Sign Up form </title>
+    <link rel="stylesheet" href="form.css">
+</head>
+
+<body>
+
+    <div class="auth-card" id="authCard" aria-live="polite">
+        <!-- LEFT: marketing / illustration -->
+        <div class="panel-left" aria-hidden="true">
+            <div class="brand">
+                <div class="logo">B</div>
+                <div>
+                    <h3>BrainBoost</h3>
+                    <div class="tag">Smart study tools for Brain Boost</div>
+                </div>
+            </div>
+
+            <div style="margin-top:18px">
+                <div class="hero-title">Focus on learning. We'll handle the rest.</div>
+                <div class="hero-desc">Personalized plans, quick revision flashcards and progress tracking — built to
+                    help you ace exams with less stress.</div>
+            </div>
+
+            <div style="margin-top:28px">
+                <div class="success">Demo mode — forms work locally (no server)</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: sign in / sign up -->
+        <div class="panel-right">
+            <div class="switcher" role="tablist" aria-label="Sign in or sign up">
+                <button class="toggle-btn active" id="btnSignIn" role="tab" aria-selected="true">Sign In</button>
+                <button class="toggle-btn" id="btnSignUp" role="tab" aria-selected="false">Sign Up</button>
+            </div>
+
+            <div class="forms-viewport" aria-hidden="false">
+                <div class="forms" id="forms">
+                    <!-- Sign In Form -->
+                    <form id="signinForm" class="form" autocomplete="on">
+                        <div>
+                            <label for="si-email"><b>Email</b></label>
+                            <input id="si-email" class="input" type="email" name="email" placeholder="you@example.com"
+                                required>
+                        </div>
+                        <div>
+                            <label for="si-pass"><b>Password</b></label>
+                            <input id="si-pass" class="input" type="password" name="password"
+                                placeholder="Your password" required minlength="6">
+                        </div>
+                        <button type="submit" class="cta-btn">Log In</button>
+                        <div class="link"><a href="forget.html" id="forgotLink" style="text-decoration:none;color:inherit;font-size:16px;">Forgot
+                                password?</a></div>
+                        <div class="muted-note">Or sign in with your email to continue</div>
+                    </form>
+
+                    <!-- Sign Up Form -->
+                    <form id="signupForm" class="form" autocomplete="on">
+                        <div>
+                            <label for="su-name">Full name</label>
+                            <input id="su-name" class="input" type="text" name="fullname" placeholder="Alex Johnson"
+                                required>
+                        </div>
+                        <div class="row">
+                            <div class="small">
+                                <label for="su-email">Email</label>
+                                <input id="su-email" class="input" type="email" name="email"
+                                    placeholder="you@example.com" required>
+                            </div>
+                            <div class="small">
+                                <label for="su-phone">Phone</label>
+                                <input id="su-phone" class="input" type="tel" name="phone" placeholder="+91 00000 00000"
+                                    pattern="[\d+\-\s()]{6,}">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="su-pass">Password</label>
+                            <input id="su-pass" class="input" type="password" name="password"
+                                placeholder="Create password" required minlength="6">
+                        </div>
+                        <button type="submit" class="cta-btn">Create account</button>
+                        <div class="muted-note">By creating an account you agree to our Terms.</div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="form.js"></script>
+
+</body>
+
+</html>

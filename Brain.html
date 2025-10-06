@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Random Quiz </title>
+    <link rel="stylesheet" href="Brain.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <div>
+                <h1>Random Quiz</h1>
+                <div class="meta">Practice, timed rounds, highscore saved locally</div>
+            </div>
+            <div class="controls">
+                <button id="btn-new" class="ghost">New Round</button>
+                <button id="btn-randomize">Randomize Questions</button>
+                <button id="btn-reset-scores" title="Clear saved highscores">Reset Scores</button>
+            </div>
+        </header>
+
+        <div class="card">
+            <div class="top-row">
+                <div class="status">
+                    <div class="pill">Question <strong id="q-index">0</strong>/<span id="q-total">0</span></div>
+                    <div class="pill">Score: <strong id="score">0</strong></div>
+                    <div class="pill" id="timer-pill">⏱ <span id="timer">--:--</span></div>
+                </div>
+                <div class="small">Tip: press 1-4 to select an answer. Click "New Round" to start.</div>
+            </div>
+
+            <div class="question-area">
+                <section class="qbox">
+                    <div class="qtext" id="question">Press "New Round" to begin.</div>
+                    <div class="options" id="options"></div>
+
+                    <div style="display:flex;gap:8px;margin-top:12px">
+                        <button id="btn-next" class="primary" disabled>Next</button>
+                        <button id="btn-skip">Skip</button>
+                        <!-- <button id="btn-show-answer">Show Answer</button> -->
+                    </div>
+                </section>
+
+                <aside class="panel">
+                    <div class="right_box">
+                        <div class="small">Progress</div>
+                        <div class="progress" style="margin-top:8px"><i id="progress-bar"></i></div>
+                        <div class="stats">
+                            <div class="stat1">
+                                <div class="small1"><b>Correct</b></div>
+                                <div id="stat-correct">0</div>
+                            </div>
+                            <div class="stat2">
+                                <div class="small2"><b>Wrong</b></div>
+                                <div id="stat-wrong">0</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:12px">
+                            <div class="small">Highscore (local)</div>
+                            <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+                                <div style="font-weight:800;font-size:18px" id="highscore">0</div>
+                                <div class="small" id="high-meta">—</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:18px">
+                            <div class="small">Round settings</div>
+                            <label style="display:block;margin-top:8px"><input type="number" id="num-questions"
+                                    value="10" min="1" max="50" style="width:72px;padding:6px;border-radius:6px">
+                                questions</label>
+                            <label style="display:block;margin-top:8px"><input type="checkbox" id="use-timer"> Use
+                                10s-per-question timer</label>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div id="result-area" style="display:none;margin-top:14px" class="result"></div>
+
+            <footer>Built HTML/CSS/JS — customize the questions in the script section below.</footer>
+            <button class="Backy"><a href="main.html">Back to Home</a></button>
+        </div>
+    </div>
+    <script src="Brain.js"></script>
+</body>
+
+</html>
